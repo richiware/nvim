@@ -17,3 +17,9 @@ vim.opt.wrap = true
 
 -- Disable clipboard access to avoid Kitty asking access. Use terminal paste (Ctrl+Shift+V) instead.
 vim.opt.clipboard = ""
+
+-- Folding: treesitter folds plus "{{{" / "}}}" marker regions (see lua/config/folds.lua).
+-- Set here so it wins over LazyVim's own foldexpr default.
+_G.Folds = require("config.folds")
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.Folds.foldexpr()"
